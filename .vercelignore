@@ -1,0 +1,12 @@
+.venv/
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+backend/q_drive.db
+backend/yolov8n.pt
+backend/tests/
+data/uploads/
+data/processed/
+__pycache__/
+*.pyc
+.git/

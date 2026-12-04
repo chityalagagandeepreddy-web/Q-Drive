@@ -12,14 +12,18 @@ class Settings:
     
     # Base Directories
     BASE_DIR: str = _BASE_DIR
+    IS_VERCEL: bool = bool(os.getenv("VERCEL"))
     DATA_DIR: str = os.path.abspath(os.path.join(BASE_DIR, "..", "data"))
-    UPLOAD_DIR: str = os.path.join(DATA_DIR, "uploads")
-    PROCESSED_DIR: str = os.path.join(DATA_DIR, "processed")
+    UPLOAD_DIR: str = "/tmp/qdrive_uploads" if IS_VERCEL else os.path.join(DATA_DIR, "uploads")
+    PROCESSED_DIR: str = "/tmp/qdrive_processed" if IS_VERCEL else os.path.join(DATA_DIR, "processed")
     SAMPLE_DIR: str = os.path.join(DATA_DIR, "sample")
-    EXPERIMENTS_DIR: str = os.path.abspath(os.path.join(BASE_DIR, "..", "experiments"))
+    EXPERIMENTS_DIR: str = "/tmp/qdrive_experiments" if IS_VERCEL else os.path.abspath(os.path.join(BASE_DIR, "..", "experiments"))
     
     # Database
-    DATABASE_URL: str = os.getenv("DATABASE_URL", f"sqlite:///{os.path.join(BASE_DIR, 'q_drive.db')}")
+    DATABASE_URL: str = os.getenv(
+        "DATABASE_URL",
+        "sqlite:////tmp/q_drive.db" if IS_VERCEL else f"sqlite:///{os.path.join(BASE_DIR, 'q_drive.db')}"
+    )
     
     # External APIs
     GOOGLE_MAPS_API_KEY: str = os.getenv("GOOGLE_MAPS_API_KEY", "")
