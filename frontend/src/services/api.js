@@ -1,6 +1,13 @@
 import axios from 'axios';
 
-const API_BASE_URL = '/api';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '');
+
+export const MEDIA_BASE_URL = (
+  import.meta.env.VITE_MEDIA_BASE_URL ||
+  (API_BASE_URL === '/api' ? '' : API_BASE_URL.replace(/\/api$/, ''))
+).replace(/\/$/, '');
+
+export const getMediaUrl = (path) => `${MEDIA_BASE_URL}${path}`;
 
 export const uploadMedia = async (file) => {
   const formData = new FormData();
