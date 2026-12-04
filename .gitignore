@@ -1,0 +1,32 @@
+# Environment & secrets (never commit API keys)
+.env
+.env.*
+backend/.env
+!.env.example
+!backend/.env.example
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+backend/.venv/
+*.db
+*.sqlite
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# Runtime generated media
+data/uploads/
+data/processed/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
